@@ -1,0 +1,694 @@
+%\documentclass[aps,preprint, floatfix, prl,superscriptaddress]{revtex4-1}
+%\documentclass[reprint,prl,superscriptaddress]{revtex4-1}
+\documentclass{article}
+\usepackage[pdftex]{color,graphicx}
+
+
+
+\begin{document}
+\title{Routines descriptions}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{adjacency\_eig}
+\begin{verbatim}
+CALL adjacency_eig(filename,nat,m)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.eig'' file with the eigenvalues and eigenvectors of the adjacency matrix \verb|m|;
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix.
+\end{itemize}
+
+\subsection*{Purpose}
+Calculates the eigenvalues and eigenvectors of the \verb|nat|x\verb|nat| adjacency matrix \verb|m| and writes them into the ``\verb|TRIM(ADJUSTL(filename))|.eig'' file. Also calculates the graph nullity as the number of $\sim0$ eigenvalues.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{adjacency\_matrix}
+\begin{verbatim}
+CALL adjacency_matrix(nat,m,r,a1,a2,acc,tol,nn,nnmax)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (OUT) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix; 
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference distance value to identify neighbor atoms/sites/vertices;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance from the reference distance \verb|acc| value to identify neighbor atoms/sites/vertices;
+ \item \verb|nn(nat)| (OUT) (INTEGER): \verb|nn(i)| gives the number of neighbors for atom/site/vertex \verb|i|; 
+ \item \verb|nnmax| (OUT) (INTEGER): maximal number of neighbors for an atom/site/vertex. 
+\end{itemize}
+
+\subsection*{Purpose}
+Computes the adjacency matrix, the number of neighbors for each atom/site/vertex, and the maximal number of neighbors for an atom/site/vertex.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{altcyc\_in\_pm}
+\begin{verbatim}
+CALL altcyc_in_pm(nat,m,neigh,nnmax,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix; 
+ \item \verb|neigh(nat,nnmax)| (IN) (INTEGER): \verb|neigh(i,j)| gives the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex; 
+ \item \verb|nnmax| (IN) (INTEGER): maximal number of neighbors for an atom/site/vertex; 
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.mns'' (input with the perfect matching numerical strings), ``filelabel.cyc'' (input with the graph's cycles) and ``filelabel.cpm'' (output with the alternating cycles per perfect matching) files. 
+\end{itemize}
+
+\subsection*{Purpose}
+Identifies which cycles are consistent with an alternating path of single and double bonds within each of the perfect matching configurations. Is outputs a ``alternating Cycles Per Matching'' .cpm file with number of PMs (\verb|n_match|) and number of cycles (\verb|n_cycle|) in the first line, then one line per PM containing: 1) the number of cycles consistent with an alternating path within that PM followed by 2) a \verb|n_cycle| sized row vector where the columns indicate if that cycle is (1) an alternating cycle within the PM or not (0).
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{cellneigh}
+\begin{verbatim}
+CALL cellneigh(nat,m,cell,nnmax,r,a1,a2,acc,tol)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix; 
+ \item \verb|cell(nat,nnmax,2)| (OUT) (INTEGER): \verb|cell(i,j,:)| gives the \verb|c1| and \verb|c1| integer coefficients of the lattice vector \verb|c1*a1+c2*a2| for the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex;
+ \item \verb|nnmax| (IN) (INTEGER): maximal number of neighbors for an atom/site/vertex; 
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference distance value to identify neighbor atoms/sites/vertices;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance from the reference distance \verb|acc| value to identify neighbor atoms/sites/vertices.
+\end{itemize}
+
+\subsection*{Purpose}
+Calculates the \verb|c1| and \verb|c2| integer coefficients of the lattice vector \verb|c1*a1+c2*a2| for all the neighbors of all the atoms/sites/vertices of the graph. The reference atom is always considered to lie on the \verb|c1=c2=0| cell.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{chemical\_graph\_info}
+\begin{verbatim}
+CALL chemical_graph_info(nat,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the graph;
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.mns'' (input with the perfect matching numerical strings), ``filelabel.cyc'' (input with the graph's cycles), ``filelabel.cpm'' (input with the alternating cycles per perfect matching), ``filelabel.cbm'' (input with the cycle basis info), ``filelabel.cgi'' (output with the Chemical Graph Information) files. 
+\end{itemize}
+
+\subsection*{Purpose}
+Out of the ``filelabel.mns'', ``filelabel.cyc'', ``filelabel.cpm'', and ``filelabel.cbm'' files, creates the ``filelabel.cgi'' with detailed Chemical Graph Information.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{clique\_bron\_kerbosch}
+\begin{verbatim}
+CALL clique_bron_kerbosch(n,m,R,P,X,nclique,outcliques)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|n| (IN) (INTEGER): dimension of the graph;
+ \item \verb|m(n,n)| (IN) (INTEGER): graph adjacency matrix;
+ \item \verb|R(n)| (IN) (LOGICAL): logical vector representing the R set, has to be input as null set;
+ \item \verb|P(n)| (IN) (LOGICAL): logical vector representing the P set, has to be input as the full set;
+ \item \verb|X(n)| (IN) (LOGICAL): logical vector representing the X set, has to be input as null set;
+ \item \verb|nclique| (IN/OUT) (INTEGER): gives the size of the maximum clique, has to be input as 0;
+ \item \verb|outcliques| (IN) (INTEGER): says if maximal cliques are printed (1) or not (0).
+\end{itemize}
+
+\subsection*{Purpose}
+Computes the size of the maximum clique and (optionally) prints maximal cliques and their sizes on the screen.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{cyclebasis\_in\_pm}
+\begin{verbatim}
+CALL cyclebasis_in_pm(nat,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the graph;
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.cyc'' (input with the graph's cycles), ``filelabel.cpm'' (input with the alternating cycles per perfect atching), and ``filelabel.cbm'' (output with the cycle basis per perfect matching) files.
+\end{itemize}
+
+\subsection*{Purpose}
+Gives the modulo-2 linear system after a modulo-2 Gaussian elimination for the whole set of cycles. Also, for each PM, gives the corresponding modulo-2 system for the alternating cycles consistent with the PM, the list of alternating cycles and a subset corresponding to the cycle basis. It uses the \verb|make_cycles_matrix| and \verb|make_pm_cycles_matrix| subroutines.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{cycle\_finder}
+\begin{verbatim}
+CALL cycle_finder(nat,m,nn,neigh,cell,nnmax,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix;
+ \item \verb|nn(nat)| (IN) (INTEGER): \verb|nn(i)| gives the number of neighbors for atom/site/vertex \verb|i|;
+ \item \verb|neigh(nat,nnmax)| (IN) (INTEGER): \verb|neigh(i,j)| gives the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex; 
+\item \verb|cell(nat,nnmax,2)| (IN) (INTEGER): \verb|cell(i,j,:)| gives the \verb|c1| and \verb|c1| integer coefficients of the lattice vector \verb|c1*a1+c2*a2| for the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex;
+ \item \verb|nnmax| (IN) (INTEGER): maximal number of neighbors for an atom/site/vertex; 
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference distance value to identify neighbor atoms/sites/vertices;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance from the reference distance \verb|acc| value to identify neighbor atoms/sites/vertices;
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.cyc'' containing the cycles results.
+\end{itemize}
+
+\subsection*{Purpose}
+Computes the cycles within the graph. Each cycle is written in a line of the output file, containing 1) the number of sites, and 2) the index of the sequential sites along the cycle. Initially, the .cyc file can contains repeated cycles, but it is ``cleaned'' with the \verb|cleaning_cycles| routine at the end of the procedure (\verb|cleaning_cycles| does not need to be called in your main program, \verb|cycle_finder| already calls it).
+
+This \verb|cycle_finder| has the following additional characteristics:
+\begin{itemize}
+ \item It calculates only cycles that can be completely mapped into a single unit cell;
+ \item It calculates only cycles with an even number of edges; 
+ \item It does not allow a give site to appear more than one time in a cycle;
+ \item The cycles have to start in a site of a given unit cell and end in the same atom of the same cell.
+\end{itemize}
+
+
+The \verb|cycle_finder2| variant has the same characteristics of \verb|cycle_finder|, except for the last one, since:
+\begin{itemize}
+ \item The cycles start in a site of a given unit cell and end in the same atom, but not necessarily from the same cell.
+ \item It includes all the cycles obtained from \verb|cycle_finder|, but also calculates others.
+ \item The other cycles (not calculated in \verb|cycle_finder|) are actually periodic infinite paths over the periodic lattice.
+\end{itemize}
+
+The \verb|cycle_finder3| variant has the same characteristics of \verb|cycle_finder2| but:
+\begin{itemize}
+ \item It adds an extra integer at the end of each line of the .cyc file.
+ \item This number is 0 if the cycle is finite, or 1 when the cycle is actually an infinite path over the two-dimensional lattice.
+\end{itemize}
+
+The \verb|cycle_finder1| variant is the same as \verb|cycle_finder3|, but it only inputs the finite cycles from \verb|cycle_finder|.
+
+The \verb|cycle_finder4| variant is in construction. It aims to calculate closed cycles where each site can appear more than one time (but in this case, from different unit cells).
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{files\_dealing\_cycle}
+\begin{verbatim}
+CALL cycles_adjacency(nat,n_cycle,npath,path,mc)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): number of vertices in the graph;
+ \item \verb|n_cycle| (IN) (INTEGER): number of cycles;
+ \item \verb|npath(n_cycle)| (IN) (INTEGER): lists the size of each cycle;
+ \item \verb|path(n_cycle,nat)| (IN) (INTEGER): lists the vertices composing each cycle;
+ \item \verb|mc(n_cycle,n_cycle)| (IN) (INTEGER): cycles adjacency matrix.
+\end{itemize}
+
+\subsection*{Purpose}
+Creates the cycle adjacency matrix for a set of cycles from a graph.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{files\_dealing\_cycle}
+\begin{verbatim}
+CALL files_dealing_cycle(filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.cyc'' containing the cycles results and the ``filelabel'' folder where the .cyc file is.
+\end{itemize}
+
+\subsection*{Purpose}
+Creates a \verb|filename| directory and a \verb|filename/cycle| subdirectory. Then it creates a single pdf with all the cycles pdfs. Then moves all pdfs and svgs files to \verb|filename/cycle|, as well as copy all the other \verb|filename.*| files to \verb|filename/cycle|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{files\_dealing\_match}
+\begin{verbatim}
+CALL files_dealing_match(filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.mns'' containing the perfect matching results and the ``filelabel'' folder where the .mns file is.
+\end{itemize}
+
+\subsection*{Purpose}
+Creates a \verb|filename| directory and a \verb|filename/match| subdirectory. Then it creates a single pdf with all the perfect matching pdfs. Then moves all pdfs and svgs files to \verb|filename/match|, as well as copy all the other \verb|filename.*| files to \verb|filename/match|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{gaussian\_mod2\_delete\_repeated\_eqs}
+\begin{verbatim}
+CALL gaussian_mod2_delete_repeated_eqs(ne,ncpath,cvecs,ndim)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|ne| (IN) (INTEGER): maximum number of vertex pairs (\verb|nat*(nat-1)/2|);
+ \item \verb|ncpath| (IN) (INTEGER): number of graph cycles in consideration;
+ \item \verb|cvecs(ne,ncpath)| (IN/OUT) (INTEGER): the \verb|cvecs(i,j)| from \verb|make_cycles_matrix| or \verb|cmat_tmp(i,j)| from \verb|make_pm_cycles_matrix|.
+ \item \verb|ndim| (OUT) (IN/INTEGER): dimension (or rank) of the system.
+\end{itemize}
+
+\subsection*{Purpose}
+Emininates repeated equations in a modulo-2 system of linear equations represented by the matrix in \verb|cvecs|. It is used by \verb|gaussian_mod2_elimination|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{gaussian\_mod2\_delete\_zero\_eqs}
+\begin{verbatim}
+CALL gaussian_mod2_delete_zero_eqs(ne,ncpath,cvecs,ndim)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|ne| (IN) (INTEGER): maximum number of vertex pairs (\verb|nat*(nat-1)/2|);
+ \item \verb|ncpath| (IN) (INTEGER): number of graph cycles in consideration;
+ \item \verb|cvecs(ne,ncpath)| (IN/OUT) (INTEGER): the \verb|cvecs(i,j)| from \verb|make_cycles_matrix| or \verb|cmat_tmp(i,j)| from \verb|make_pm_cycles_matrix|.
+ \item \verb|ndim| (OUT) (IN/INTEGER): dimension (or rank) of the system.
+\end{itemize}
+
+\subsection*{Purpose}
+Emininates zeroed equations in a modulo-2 system of linear equations represented by the matrix in \verb|cvecs|. It is used by \verb|gaussian_mod2_elimination|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{gaussian\_mod2\_elimination}
+\begin{verbatim}
+CALL gaussian_mod2_elimination(ne,ncpath,cvecs,ndim)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|ne| (IN) (INTEGER): maximum number of vertex pairs (\verb|nat*(nat-1)/2|);
+ \item \verb|ncpath| (IN) (INTEGER): number of graph cycles in consideration;
+ \item \verb|cvecs(ne,ncpath)| (OUT) (INTEGER): the \verb|cvecs(i,j)| from \verb|make_cycles_matrix| or \verb|cmat_tmp(i,j)| from \verb|make_pm_cycles_matrix|.
+ \item \verb|ndim| (OUT) (INTEGER): dimension (or rank) of the system.
+\end{itemize}
+
+\subsection*{Purpose}
+Performs a modulo-2 Gaussian for a modulo-2 system of linear equations represented by the matrix in \verb|cvecs|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{gaussian\_mod2\_remaining}
+\begin{verbatim}
+CALL gaussian_mod2_remaining(ne,ncpath,cvecs,ndim)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|ne| (IN) (INTEGER): maximum number of vertex pairs (\verb|nat*(nat-1)/2|);
+ \item \verb|ncpath| (IN) (INTEGER): number of graph cycles in consideration;
+ \item \verb|cvecs(ne,ncpath)| (IN/OUT) (INTEGER): the \verb|cvecs(i,j)| from \verb|make_cycles_matrix| or \verb|cmat_tmp(i,j)| from \verb|make_pm_cycles_matrix|.
+ \item \verb|ndim| (OUT) (IN/INTEGER): dimension (or rank) of the system.
+\end{itemize}
+
+\subsection*{Purpose}
+Performs the modulo-2 Gaussian elimination in a modulo-2 system of linear equations represented by the matrix in \verb|cvecs| after cleaning its initial zeroed and repeated equations. It is used by \verb|gaussian_mod2_elimination|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{int\_to\_char}
+\begin{verbatim}
+CALL int_to_char(i,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|i| (IN) (INTEGER): a positive integer;
+ \item \verb|filename| (IN) (CHARACTER*100): five-digit string representing the integer \verb|i|. It is limited to \verb|i=99999| and if \verb|i<10000|, it adds as many \verb|0|s neede to have a five-digit string.
+\end{itemize}
+
+\subsection*{Purpose}
+Transforms a positive integer into a five-digit string representing the integer|. It is limited to \verb|i=99999| and if \verb|i<10000|, it adds as many \verb|0|s neede to have a five-digit string.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{make\_cycles\_matrix}
+\begin{verbatim}
+CALL make_cycles_matrix(nat,ne,n_cycle,path,npath,cvecs)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the graph;
+ \item \verb|ne| (IN) (INTEGER): maximum number of vertex pairs (\verb|nat*(nat-1)/2|);
+ \item \verb|n_cycle| (IN) (INTEGER): number of cycles in the graph;
+ \item \verb|path(n_cycle,nat)| (IN) (INTEGER): lists the vertices composing each cycle;
+ \item \verb|npath(n_cycle)| (IN) (INTEGER): lists the size of each cycle;
+ \item \verb|cvecs(ne,n_cycle)| (OUT) (INTEGER): \verb|cvecs(i,j)| indicates if the \verb|i|-th pair is an edge within the \verb|j|-th cycle.
+\end{itemize}
+
+\subsection*{Purpose}
+Creates the total cycles matrix \verb|cvecs| needed by \verb|cyclebasis_in_pm|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{make\_pm\_cycles\_matrix}
+\begin{verbatim}
+CALL make_pm_cycles_matrix(n_match,n_cycle,circuit,j,ne,cmat,n_cycle_pm,cmat_tmp,id)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|n_match| (IN) (INTEGER): number of PMs in the graph;
+ \item \verb|n_cycle| (IN) (INTEGER): number of cycles in the graph;
+ \item \verb|circuit(n_match,n_cycle)| (IN) (INTEGER): matrix with the identification of the cycles corresponding to alternating paths within the PMs;
+ \item \verb|ne| (IN) (INTEGER): maximum number of vertex pairs (\verb|nat*(nat-1)/2|);
+ \item \verb|cmat(ne,n_cycle)| (IN) (INTEGER): same as \verb|cvecs(i,j)| in \verb|make_cycles_matrix|;
+ \item \verb|n_cycle_pm| (IN) (INTEGER): number of alternating path cycles within the \verb|j|-th PM in consideration; 
+ \item \verb|cmat_tmp(ne,n_cycle_pm)| (OUT) (INTEGER): subset of \verb|cmat(ne,n_cycle)| containing only the corresponding \verb|n_cycle_pm| cycles;
+ \item \verb|id(n_match,n_cycle)| (OUT) (INTEGER): \verb|id(j,l)| indicates who the \verb|l|-th cycle within the \verb|n_cycle_pm| subset is within the complete \verb|n_cycle| set.
+\end{itemize}
+
+\subsection*{Purpose}
+Creates the reduced cycles matrix \verb|cmat_tmp| needed by \verb|cyclebasis_in_pm|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{neighbors\_adj}
+\begin{verbatim}
+CALL neighbors_adj(nat,m,neigh,nnmax)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix;
+ \item \verb|neigh(nat,nnmax)| (OUT) (INTEGER): \verb|neigh(i,j)| gives the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex; 
+ \item \verb|nnmax| (IN) (INTEGER): maximal number of neighbors for an atom/site/vertex.
+\end{itemize}
+
+\subsection*{Purpose}
+Computes the neighbors of a site from the adjacency matrix.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{neighbors\_r\_neigh}
+\begin{verbatim}
+CALL neighbors_r_neigh(nat,r,a1,a2,acc,tol,nnmax,neigh,ncell)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): number of atoms;
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference value for the distance between neighbor sites;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance for the reference value for the distance between neighbor sites;
+ \item \verb|nnmax| (IN) (INTEGER): maximal number of neighbors for an atom/site/vertex;  
+ \item \verb|neigh(nat,nnmax)| (OUT) (INTEGER): \verb|neigh(i,j)| gives the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex;
+ \item \verb|ncell(nat,nnmax,2)| (OUT) (INTEGER): \verb|ncell(i,j,:)| gives the \verb|c1| and \verb|c1| integer coefficients of the lattice vector \verb|c1*a1+c2*a2| for the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex.
+\end{itemize}
+
+\subsection*{Purpose}
+Computes the neighbors of the sites from the vertices atomic positions. Has to be called after \verb|neighbors_r_neigh|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{neighbors\_r\_nn}
+\begin{verbatim}
+CALL neighbors_r_nn(nat,r,a1,a2,acc,tol,nn,nnmaxn)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): number of atoms;
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference value for the distance between neighbor sites;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance for the reference value for the distance between neighbor sites;
+ \item \verb|nn(nat)| (OUT) (INTEGER): \verb|nn(i)| gives the number of neighbors for atom/site/vertex \verb|i|; 
+ \item \verb|nnmax| (OUT) (INTEGER): maximal number of neighbors for an atom/site/vertex.
+\end{itemize}
+
+\subsection*{Purpose}
+Computes the number of neighbors (and the max number) of the sites from the vertices atomic positions. Has to be called before \verb|neighbors_r_neigh|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{pdf\_maker\_match}
+\begin{verbatim}
+CALL pdf_maker_match(n_match)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|n_match| (IN) (INTEGER): index of the matching configuration to create a pdf.
+\end{itemize}
+
+\subsection*{Purpose}
+For the \verb|n_match|-th matching configuration, it creates a pdf file from a previously built svg file.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{reading\_lig}
+\begin{verbatim}
+CALL reading_lig(acc,tol)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|acc| (OUT) (REAL(KIND=8)): reference value for the distance between neighbor sites;
+ \item \verb|tol| (OUT) (REAL(KIND=8)): tolerance for the reference value for the distance between neighbor sites.
+\end{itemize}
+
+\subsection*{Purpose}
+Reads \verb|acc| and \verb|tol| from a ``sdalg.inf'' file. If the file does not exist, it attributes the \verb|acc|=1.42D0 and \verb|tol|=0.2D0 default values.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{reading\_nat}
+\begin{verbatim}
+CALL reading_nat(nat,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (OUT) (INTEGER): number of atoms.
+ \item \verb|filename| (IN) (CHARACTER*100): label for the \verb|filename.xyz| file where we read the \verb|nat| value.
+\end{itemize}
+
+\subsection*{Purpose}
+Reads the number of atoms from an input .xyz file.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{reading\_xyz(nat,filename,r,a1,a2)}
+\begin{verbatim}
+CALL reading_xyz(nat,filename,r,a1,a2)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): number of atoms;
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.xyz'' to be read. 
+ \item \verb|r(nat,3)| (OUT) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|a1(3)| and \verb|a2(3)| (OUT) (REAL(KIND=8)): lattice vectors;
+\end{itemize}
+
+\subsection*{Purpose}
+Reads the atomic coordinates from the \verb|filename.xyz| file and the lattice vectors from the \verb|filename.lat| file.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{svg2pdf\_cycle}
+\begin{verbatim}
+CALL svg2pdf_cycle(i)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|i| (IN) (INTEGER): index of the cycle configuration to create a pdf.
+\end{itemize}
+
+\subsection*{Purpose}
+For the \verb|i|-th cycle configuration, it creates a pdf file from a previously built svg file.
+
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{svg2pdf\_match}
+\begin{verbatim}
+CALL svg2pdf_cycle(i)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|i| (IN) (INTEGER): index of the matching configuration to create a pdf.
+\end{itemize}
+
+\subsection*{Purpose}
+For the \verb|i|-th perfect matching configuration, it creates a pdf file from a previously built svg file (same as \verb|pdf_maker_match|).
+
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{svg\_maker\_cycle}
+\begin{verbatim}
+CALL svg_maker_cycle(nat,acc,tol,a1,a2,r,vec,iconfig)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference distance value to identify neighbor atoms/sites/vertices;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance from the reference distance \verb|acc| value to identify neighbor atoms/sites/vertices;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|vec(nat+1)| (IN) (INTEGER): \verb|vec(1)| gives the number of sites in the cycle and the next corresponding entries of \verb|vec| give the indexes of the cycle sites;
+ \item \verb|iconfig| (IN) (INTEGER): positive integer that identifies the cycle.
+\end{itemize}
+
+\subsection*{Purpose}
+Writes the svg file for the cycle given by \verb|vec| and identified by \verb|iconfig|. It is called by \verb|svg_pdf_cycle|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{svg\_maker\_match}
+\begin{verbatim}
+CALL svg_maker_match(nat,m,acc,tol,a1,a2,r,iconfig)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): modified \verb|nat|x\verb|nat| adjacency matrix with \verb|m(i,j)=1| for single bonds and \verb|m(i,j)=2| for double bonds; 
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference distance value to identify neighbor atoms/sites/vertices;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance from the reference distance \verb|acc| value to identify neighbor atoms/sites/vertices;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|iconfig| (IN) (INTEGER): positive integer that identifies the matching configuration.
+\end{itemize}
+
+\subsection*{Purpose}
+Writes the svg file for the perfect matching configuration identified by \verb|iconfig|. It is called by \verb|svg_pdf_match|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{svg\_pdf\_cycle}
+\begin{verbatim}
+CALL svg_pdf_cycle(nat,acc,tol,a1,a2,r,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference distance value to identify neighbor atoms/sites/vertices;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance from the reference distance \verb|acc| value to identify neighbor atoms/sites/vertices;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.cyc'' to be read. 
+\end{itemize}
+
+\subsection*{Purpose}
+Writes the pdf (and the svg) files for all the cycles in the cyc file. It calls \verb|svg_maker_cycle| and \verb|svg2pdf_cycle|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{svg\_pdf\_match}
+\begin{verbatim}
+CALL svg_pdf_match(nat,m,neigh,nmax,acc,tol,a1,a2,r,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): modified \verb|nat|x\verb|nat| adjacency matrix with \verb|m(i,j)=1| for single bonds and \verb|m(i,j)=2| for double bonds; 
+ \item \verb|neigh(nat,nnmax)| (IN) (INTEGER): \verb|neigh(i,j)| gives the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex; 
+ \item \verb|nnmax| (IN) (INTEGER): maximal number of neighbors for an atom/site/vertex. 
+ \item \verb|acc| (IN) (REAL(KIND=8)): reference distance value to identify neighbor atoms/sites/vertices;
+ \item \verb|tol| (IN) (REAL(KIND=8)): tolerance from the reference distance \verb|acc| value to identify neighbor atoms/sites/vertices;
+ \item \verb|a1(3)| and \verb|a2(3)| (IN) (REAL(KIND=8)): lattice vectors;
+ \item \verb|r(nat,3)| (IN) (REAL(KIND=8)): the 3-dimensional \verb|r(i,:)| gives the position of the \verb||-th atom (or vertice) of the graph;
+ \item \verb|iconfig| (IN) (INTEGER): positive integer that identifies the matching configuration;
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.mns'' to be read. 
+\end{itemize}
+
+\subsection*{Purpose}
+Writes the pdf (and the svg) files for all the matching configurations in the .mns file. It calls \verb|svg_maker_match| and \verb|svg2pdf_match|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{tally\_counter}
+\begin{verbatim}
+CALL tally_counter(nat,m,neigh,nn,nnmax,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix; 
+ \item \verb|neigh(nat,nnmax)| (IN) (INTEGER): \verb|neigh(i,j)| gives the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex; 
+ \item \verb|nn(nat)| (IN) (INTEGER): \verb|nn(i)| gives the number of neighbors for atom/site/vertex \verb|i|; 
+ \item \verb|nnmax| (IN) (INTEGER): maximal number of neighbors for an atom/site/vertex;
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.mns'' to be created. 
+\end{itemize}
+
+\subsection*{Purpose}
+From the input data, generates all perfect matching configurations for a graph. These are output in a \verb|filename.mns| file containing the Numerical Matching Strings (MNS), one per line. The i-th digit of a MNS gives the j-th nonzero element of the i-th row of the adjacency matrix to be taken in the perfect matching. It calls the auxiliary \verb|testing| and \verb|update_string| routines.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{viewbox\_check}
+\begin{verbatim}
+CALL viewbox_check(v1,v2,side,to_do)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|v1| and \verb|v2| (IN) (REAL(KIND=8)): three-dimensional vectors to be checked if lie within the box;
+ \item \verb|side| (IN) (REAL(KIND=8)): side of the box (centered at the origin); 
+ \item \verb|to_do| (IN) (LOGICAL): made \verb|.false.| if both points lie outside the box.
+\end{itemize}
+
+\subsection*{Purpose}
+Takes two points and checks if their projections over the plane of the two first coordinates lie within a box of side \verb|side| (box centered at the origin). If only one point is out, it moves the outer point to the crossing between the two-point segment and the box edge. If both points are out, it let the user know by making \verb|to_do=.false.|, otherwise \verb|to_do=.true.|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+   
+
+     
+    
+\end{document}
