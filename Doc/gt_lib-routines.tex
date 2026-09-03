@@ -114,7 +114,7 @@ Out of the ``filelabel.mns'', ``filelabel.cyc'', ``filelabel.cpm'', and ``filela
 
 \section{clique\_bron\_kerbosch}
 \begin{verbatim}
-CALL clique_bron_kerbosch(n,m,R,P,X,nclique,outcliques)
+CALL clique_bron_kerbosch(n,m,R,P,X,clique_size,nmaxcliques,outcliques)
 \end{verbatim}
 
 \begin{itemize}
@@ -123,7 +123,8 @@ CALL clique_bron_kerbosch(n,m,R,P,X,nclique,outcliques)
  \item \verb|R(n)| (IN) (LOGICAL): logical vector representing the R set, has to be input as null set;
  \item \verb|P(n)| (IN) (LOGICAL): logical vector representing the P set, has to be input as the full set;
  \item \verb|X(n)| (IN) (LOGICAL): logical vector representing the X set, has to be input as null set;
- \item \verb|nclique| (IN/OUT) (INTEGER): gives the size of the maximum clique, has to be input as 0;
+ \item \verb|clique_size| (IN/OUT) (INTEGER): gives the size of the maximum clique, has to be input as 0;
+ \item \verb|nmaxcliques| (IN/OUT) (INTEGER): gives the number of maximum cliques, has to be input as 0;
  \item \verb|outcliques| (IN) (INTEGER): says if maximal cliques are printed (1) or not (0).
 \end{itemize}
 
@@ -203,7 +204,68 @@ The \verb|cycle_finder4| variant is in construction. It aims to calculate closed
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{files\_dealing\_cycle}
+\section{cycle\_finder2}
+\begin{verbatim}
+CALL cycle_finder2(nat,m,nn,neigh,cell,nnmax,filename)
+\end{verbatim}
+
+\subsection*{Purpose}
+
+The \verb|cycle_finder2| variant has the same characteristics of \verb|cycle_finder|, except for the last one, since:
+\begin{itemize}
+ \item The cycles start in a site of a given unit cell and end in the same atom, but not necessarily from the same cell.
+ \item It includes all the cycles obtained from \verb|cycle_finder|, but also calculates others.
+ \item The other cycles (not calculated in \verb|cycle_finder|) are actually periodic infinite paths over the periodic lattice.
+\end{itemize}
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{cycle\_finder3}
+\begin{verbatim}
+CALL cycle_finder3(nat,m,nn,neigh,cell,nnmax,filename)
+\end{verbatim}
+
+\subsection*{Purpose}
+
+The \verb|cycle_finder3| variant has the same characteristics of \verb|cycle_finder2| but:
+\begin{itemize}
+ \item It adds an extra integer at the end of each line of the .cyc file.
+ \item This number is 0 if the cycle is finite, or 1 when the cycle is actually an infinite path over the two-dimensional lattice.
+\end{itemize}
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{cycle\_finder1}
+\begin{verbatim}
+CALL cycle_finder1(nat,m,nn,neigh,cell,nnmax,filename)
+\end{verbatim}
+
+\subsection*{Purpose}
+
+The \verb|cycle_finder1| variant is the same as \verb|cycle_finder3|, but it only inputs the finite cycles from \verb|cycle_finder|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{cycle\_finder4}
+\begin{verbatim}
+CALL cycle_finder4(nat,m,nn,neigh,cell,nnmax,filename)
+\end{verbatim}
+
+\subsection*{Purpose}
+
+The \verb|cycle_finder4| variant is in construction. It aims to calculate closed cycles where each site can appear more than one time (but in this case, from different unit cells).
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{cycles\_adjacency}
 \begin{verbatim}
 CALL cycles_adjacency(nat,n_cycle,npath,path,mc)
 \end{verbatim}
