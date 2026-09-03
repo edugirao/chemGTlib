@@ -1,9 +1,9 @@
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-RECURSIVE SUBROUTINE clique_bron_kerbosch(n,m,R,P,X,nclique,outcliques)
+RECURSIVE SUBROUTINE clique_bron_kerbosch(n,m,R,P,X,clique_size,nmaxcliques,outcliques)
 IMPLICIT NONE
-INTEGER:: i,j,n,nclique,np,nr,nx,outcliques
+INTEGER:: i,j,n,clique_size,np,nr,nx,outcliques,nmaxcliques
 INTEGER:: m(n,n)
 LOGICAL:: R(n),P(n),P2(n),P3(n),X(n),X2(n),X3(n)
 ! Getting R, P, and X set sizes
@@ -13,7 +13,11 @@ DO i=1,n
 END DO
 ! Report if a clique
 IF((np.eq.0).AND.(nx.eq.0))THEN
-  IF(nr.gt.nclique) nclique=nr
+  IF(nr.eq.clique_size) nmaxcliques=nmaxcliques+1
+  IF(nr.gt.clique_size)THEN
+    nmaxcliques=1
+    clique_size=nr
+  END IF
   IF(outcliques.eq.1) print*,nr,R
   RETURN
 END IF
@@ -30,7 +34,7 @@ DO i=1,n ! i represents the vertex v being added to R
       IF(X3(j).AND.(m(j,i).eq.0)) X3(j)=.false.
     END DO
     ! Recursive call
-    CALL clique_bron_kerbosch(n,m,R,P3,X3,nclique,outcliques)
+    CALL clique_bron_kerbosch(n,m,R,P3,X3,clique_size,nmaxcliques,outcliques)
     ! Backtrack R
     R(i)=.false.
     ! P2 \ {v}
