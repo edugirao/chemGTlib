@@ -11,8 +11,10 @@ CHARACTER*100:: filename,string
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Reading maximal matchings
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns')
+OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.npm')
 READ(1,*) n_match
+CLOSE(UNIT=1)
+OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns')
 ALLOCATE(nsd(n_match,nat))
 DO i=1,n_match
   READ(1,*) nsd(i,:)
@@ -23,11 +25,11 @@ CLOSE(UNIT=1)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.cyc')
 READ(2,*) n_cycle
-ALLOCATE(path(n_cycle,nat),npath(n_cycle),infty(n_cycle))
+ALLOCATE(path(n_cycle,nat),npath(n_cycle))!,infty(n_cycle))
 DO i=1,n_cycle
   READ(2,*) npath(i)
   BACKSPACE(UNIT=2)
-  READ(2,*) j,path(i,1:npath(i)),infty(i)
+  READ(2,*) j,path(i,1:npath(i))!,infty(i)
 END DO
 CLOSE(UNIT=2)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -66,7 +68,7 @@ DO i=1,n_match
   WRITE(3,TRIM(ADJUSTL(string))) SUM(circuit(i,:)),circuit(i,:)
 END DO
 CLOSE(UNIT=3)
-DEALLOCATE(circuit,path,npath,nsd,infty)
+DEALLOCATE(circuit,path,npath,nsd)!,infty)
 END SUBROUTINE altcyc_in_pm
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

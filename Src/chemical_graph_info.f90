@@ -1,6 +1,6 @@
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
+! Need to fix infty role
 SUBROUTINE chemical_graph_info(nat,filename)
 IMPLICIT NONE
 INTEGER:: i,j,l,n,nat
@@ -15,12 +15,14 @@ OPEN(UNIT=7,FILE=TRIM(ADJUSTL(filename))//'.cgi')
 WRITE(7,'(A)') '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!'
 WRITE(7,'(A)') 'Perfect Matching numerical strings'
 WRITE(7,'(A)') '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!'
-OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns')
+OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.npm')
 READ(1,*) n_match
+CLOSE(UNIT=1)
 WRITE(7,'(I0,1X,A)') n_match,'Perfect Matchings'
 WRITE(string,'(I0)') nat
 string='(A9,I5,A4,'//TRIM(ADJUSTL(string))//'I2)'
 ALLOCATE(nsd(n_match,nat))
+OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns')
 DO i=1,n_match
   READ(1,*) nsd(i,:)
   WRITE(7,TRIM(ADJUSTL(string))) 'Matching ',i,' -> ',nsd(i,:)
@@ -46,7 +48,8 @@ WRITE(string2,'(I0)') l+1
 DO i=1,ncpath
   READ(2,*) npath(i)
   BACKSPACE(UNIT=2)
-  READ(2,*) j,path(i,1:npath(i)),infty(i)
+  READ(2,*) j,path(i,1:npath(i))!,infty(i)
+  infty=0
   WRITE(string,'(I0)') npath(i)
   string='(A6,I5,A4,I3,A10,'//TRIM(ADJUSTL(string))//'I'//TRIM(ADJUSTL(string2))//')'
   IF(infty(i).eq.1) WRITE(7,TRIM(ADJUSTL(string))) 'Cycle ',i,'(i):',npath(i),' atoms -> ',path(i,1:npath(i))

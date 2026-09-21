@@ -77,14 +77,14 @@ DO i=1,nat
 END DO
 CLOSE(UNIT=1)
 ! Removing repeated and odd-membered cycles
-CALL cleaning_cycles(nat,ncpath,filename)
+CALL cleaning_cycles1(nat,ncpath,filename)
 
 END SUBROUTINE cycle_finder1
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-SUBROUTINE cleaning_cycles(nat,ncpath,filename)
+SUBROUTINE cleaning_cycles1(nat,ncpath,filename)
 IMPLICIT NONE
 INTEGER:: i,j,ll,n,nat,ncpath,l(1)
 INTEGER:: mpath(ncpath,nat),npath(ncpath)
@@ -154,7 +154,7 @@ END DO
 CLOSE(UNIT=1)
 ncpath=ncpath-n
 
-END SUBROUTINE cleaning_cycles
+END SUBROUTINE cleaning_cycles1
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

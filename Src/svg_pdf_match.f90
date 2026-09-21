@@ -8,8 +8,10 @@ INTEGER:: nnmax,neigh(nat,nnmax),m(nat,nat),mtry(nat,nat)
 REAL(KIND=8):: acc,tol,a1(3),a2(3),r(nat,3)
 CHARACTER*100:: filename
 
-OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.mns')
+OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.npm')
 READ(2,*) n_match
+CLOSE(UNIT=2)
+OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.mns')
 DO i=1,n_match
   mtry=m
   READ(2,*) nsd

@@ -6,7 +6,7 @@ IMPLICIT NONE
 INTEGER:: i,j,l,nat
 INTEGER:: n_match,n_cycle,n_cycle_pm,ne
 INTEGER,ALLOCATABLE:: path(:,:),npath(:),circuit(:,:),basis(:,:),ndim(:)
-INTEGER,ALLOCATABLE:: cmat_tmp(:,:),cmat(:,:),id(:,:),infty(:)
+INTEGER,ALLOCATABLE:: cmat_tmp(:,:),cmat(:,:),id(:,:)!,infty(:)
 CHARACTER*100:: filename,string
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -14,11 +14,11 @@ CHARACTER*100:: filename,string
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.cyc')
 READ(2,*) n_cycle
-ALLOCATE(path(n_cycle,nat),npath(n_cycle),infty(n_cycle))
+ALLOCATE(path(n_cycle,nat),npath(n_cycle))!,infty(n_cycle))
 DO i=1,n_cycle
   READ(2,*) npath(i)
   BACKSPACE(UNIT=2)
-  READ(2,*) j,path(i,1:npath(i)),infty(i)
+  READ(2,*) j,path(i,1:npath(i))!,infty(i)
 END DO
 CLOSE(UNIT=2)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
