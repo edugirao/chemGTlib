@@ -1,15 +1,18 @@
 objects=$(OBJDIR)/adjacency_eig.o \
         $(OBJDIR)/adjacency_matrix.o \
         $(OBJDIR)/altcyc_in_pm.o \
+        $(OBJDIR)/balavenu1995.o \
         $(OBJDIR)/cellneigh.o \
         $(OBJDIR)/chemical_graph_info.o \
         $(OBJDIR)/clique_bron_kerbosch.o \
         $(OBJDIR)/cyclebasis_in_pm.o \
         $(OBJDIR)/cycle_finder.o \
+        $(OBJDIR)/cycle_finder0.o \
         $(OBJDIR)/cycle_finder1.o \
         $(OBJDIR)/cycle_finder2.o \
         $(OBJDIR)/cycle_finder3.o \
         $(OBJDIR)/cycle_finder4.o \
+        $(OBJDIR)/cycle_finder_n.o \
         $(OBJDIR)/cycles_adjacency.o \
         $(OBJDIR)/files_dealing_cycle.o \
         $(OBJDIR)/files_dealing_match.o \
@@ -21,10 +24,13 @@ objects=$(OBJDIR)/adjacency_eig.o \
         $(OBJDIR)/make_cycles_matrix.o \
         $(OBJDIR)/make_pm_cycles_matrix.o \
         $(OBJDIR)/neighbors_adj.o \
+        $(OBJDIR)/neighbors_r_nn.o \
+        $(OBJDIR)/neighbors_r_neigh.o \
         $(OBJDIR)/pdf_maker_match.o \
         $(OBJDIR)/reading_lig.o \
         $(OBJDIR)/reading_nat.o \
         $(OBJDIR)/reading_xyz.o \
+        $(OBJDIR)/scycles_read_tarjan.o \
         $(OBJDIR)/svg2pdf_match.o \
         $(OBJDIR)/svg2pdf_cycle.o \
         $(OBJDIR)/svg_maker_cycle.o \
