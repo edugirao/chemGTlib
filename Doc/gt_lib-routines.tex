@@ -9,6 +9,22 @@
 \title{Routines descriptions}
 \maketitle
 
+
+\begin{itemize}
+ \item \textbf{Coordinates, Adjacency matrix, and Neighbors:}  \verb|adjacency\_eig|, \verb|adjacency\_matrix|, \verb|neighbors\_adj|, \verb|neighbors\_r\_neigh|, \verb|neighbors\_r\_nn|, \verb|cellneigh|;
+ \item \textbf{Perfect Matching:} \verb|balavenu1995|, \verb|tally\_counter| and \verb|tally\_counter\_old|;
+ \item \textbf{Cycle Search:} \verb|cycle\_finder|, \verb|cycle\_finder2|, \verb|cycle\_finder3|, \verb|cycle\_finder1|, \verb|cycle\_finder4|, and \verb|scycles\_read\_tarjan|;
+ \item \textbf{Interplay Cycles-PMs:} \verb|altcyc\_in\_pm|, \verb|chemical\_graph\_info|, \verb|cyclebasis\_in\_pm|, \verb|make\_pm\_cycles\_matrix|
+ \item \textbf{Files dealing:} \verb|files\_dealing\_cycle|, \verb|files\_dealing\_match|
+ \item \textbf{Graphics Creation:} \verb|pdf\_maker\_match|, \verb|svg2pdf\_cycle|, \verb|svg2pdf\_match|, \verb|svg\_maker\_cycle|, \verb|svg\_maker\_match|, \verb|svg\_pdf\_cycle|, \verb|svg\_pdf\_match|, \verb|viewbox\_check|
+ \item \textbf{Reading:} \verb|reading\_lig|, \verb|reading\_nat|, \verb|reading\_xyz|
+ \item \textbf{Maximal Clique:} \verb|clique\_bron\_kerbosch|
+ \item \textbf{MOD2 linear systems} \verb|gaussian\_mod2\_delete\_repeated\_eqs|, \verb|gaussian\_mod2\_delete\_zero\_eqs|, \verb|gaussian\_mod2\_elimination|, \verb|gaussian\_mod2\_remaining|, \verb|make\_cycles\_matrix|
+ \item \textbf{Cycles Adjacency Matrix:} \verb|cycles\_adjacency|
+ \item \textbf{Integer to Character transform:} \verb|int\_to\_char|.
+\end{itemize}
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{adjacency\_eig}
@@ -72,6 +88,24 @@ Identifies which cycles are consistent with an alternating path of single and do
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\section{balavenu1995}
+\begin{verbatim}
+CALL balavenu1995(nat,m,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix; 
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.mns'' to be created. 
+\end{itemize}
+
+\subsection*{Purpose}
+From the input data, generates all perfect matching configurations for a graph. These are output in a \verb|filename.pme| file containing the number of the edges taking part in the PMs. Edges are enumerated according to their order of appearance in the superior triangular part of the adjacency matrix. It calls the auxiliary \verb|balavenu1995_pm| routine. It has the same purpose as \verb|tally_counter|, but the output format is different.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{cellneigh}
 \begin{verbatim}
 CALL cellneigh(nat,m,cell,nnmax,r,a1,a2,acc,tol)
@@ -114,7 +148,7 @@ Out of the ``filelabel.mns'', ``filelabel.cyc'', ``filelabel.cpm'', and ``filela
 
 \section{clique\_bron\_kerbosch}
 \begin{verbatim}
-CALL clique_bron_kerbosch(n,m,R,P,X,clique_size,nmaxcliques,outcliques)
+CALL clique_bron_kerbosch(n,m,R,P,X,clique_size,clique,nmaxcliques,outcliques)
 \end{verbatim}
 
 \begin{itemize}
@@ -124,6 +158,7 @@ CALL clique_bron_kerbosch(n,m,R,P,X,clique_size,nmaxcliques,outcliques)
  \item \verb|P(n)| (IN) (LOGICAL): logical vector representing the P set, has to be input as the full set;
  \item \verb|X(n)| (IN) (LOGICAL): logical vector representing the X set, has to be input as null set;
  \item \verb|clique_size| (IN/OUT) (INTEGER): gives the size of the maximum clique, has to be input as 0;
+ \item \verb|clique(n)| (OUT) (LOGICAL): logical vector representing a maximum clique; 
  \item \verb|nmaxcliques| (IN/OUT) (INTEGER): gives the number of maximum cliques, has to be input as 0;
  \item \verb|outcliques| (IN) (INTEGER): says if maximal cliques are printed (1) or not (0).
 \end{itemize}
@@ -587,6 +622,30 @@ Reads the atomic coordinates from the \verb|filename.xyz| file and the lattice v
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\section{scycles\_read\_tarjan}
+\begin{verbatim}
+CALL scycles_read_tarjan(nat,nn,neigh,cell,nnmax,filename,iR,npol,pol)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|nn(nat)| (IN) (INTEGER): \verb|nn(i)| gives the number of neighbors for atom/site/vertex \verb|i|;
+ \item \verb|neigh(nat,nnmax)| (IN) (INTEGER): \verb|neigh(i,j)| gives the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex; 
+\item \verb|cell(nat,nnmax,2)| (IN) (INTEGER): \verb|cell(i,j,:)| gives the \verb|c1| and \verb|c1| integer coefficients of the lattice vector \verb|c1*a1+c2*a2| for the \verb|j|-th neighbor of the \verb|i|-th atom/site/vertex;
+ \item \verb|nnmax| (IN) (INTEGER): maximal number of neighbors for an atom/site/vertex; 
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.cyc'' containing the cycles results;
+ \item \verb|iR| (IN) (INTEGER): \verb|iR=0| says to compute only non-periodic (finite) cycles, \verb|iR=1| says to include periodic (infinite) paths;
+ \item \verb|npol| (IN) (INTEGER): number of polygon types to be searched;
+ \item \verb|pol(npol)| (IN) (INTEGER): its \verb|npol| components indicate the sizes of polygon types to be searched.
+\end{itemize}
+
+\subsection*{Purpose}
+Computes the simple cycles within the graph usoing the Read-Tarjan algorithm. Each cycle is written in a line of the output file, containing 1) the number of sites, 2) the set of indexes of the sequential sites along the cycle, and 3) a 0 or a 1 indicating if the cycle is finite ou a periodic path, respectively. Internally, it uses a recursive \verb|read_tarjan_rec| routine to perform the task.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{svg2pdf\_cycle}
 \begin{verbatim}
 CALL svg2pdf_cycle(i)
@@ -713,7 +772,25 @@ Writes the pdf (and the svg) files for all the matching configurations in the .m
 
 \section{tally\_counter}
 \begin{verbatim}
-CALL tally_counter(nat,m,neigh,nn,nnmax,filename)
+CALL tally_counter(nat,m,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): dimension of the square adjacency matrix \verb|m|;
+ \item \verb|m(nat,nat)| (IN) (INTEGER): \verb|nat|x\verb|nat| adjacency matrix; 
+ \item \verb|filename| (IN) (CHARACTER*100): filelabel to define the ``filelabel.mns'' to be created. 
+\end{itemize}
+
+\subsection*{Purpose}
+From the input data, generates all perfect matching configurations for a graph. These are output in a \verb|filename.mns| file containing the Numerical Matching Strings (MNS), one per line. The i-th digit of a MNS gives the j-th nonzero element of the i-th row of the adjacency matrix to be taken in the perfect matching. It calls the auxiliary \verb|tally_counter_pm| routine.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{tally\_counter\_old}
+\begin{verbatim}
+CALL tally_counter_old(nat,m,neigh,nn,nnmax,filename)
 \end{verbatim}
 
 \begin{itemize}
