@@ -4,9 +4,9 @@
 SUBROUTINE svg_maker_match(nat,m,acc,tol,a1,a2,r,iconfig)
 
 IMPLICIT NONE
-INTEGER:: nat,i,j,i1,i2,j1,j2,iconfig,l
-INTEGER:: m(nat,nat),frame1,frame2
-REAL(KIND=8):: acc,tol,a1(3),a2(3),v(3),u(3),dist,v1(3),v2(3),v3(3)
+INTEGER:: nat,i,j,i1,i2,j1,j2,iconfig
+INTEGER:: m(nat,nat)
+REAL(KIND=8):: acc,tol,a1(3),a2(3),v(3),u(3),dist,v1(3),v2(3)
 REAL(KIND=8):: r(nat,3),l1,l2,alpha,pi,side,factor
 CHARACTER*100:: filename
 LOGICAL:: same_l,h_angle,to_do

@@ -6,7 +6,7 @@ IMPLICIT NONE
 INTEGER:: i,j,l,i1,i2,i3,a,b,nat,m(nat,nat),mtry(nat,nat)
 INTEGER:: n_match,n_cycle,nnmax,neigh(nat,nnmax)
 INTEGER,ALLOCATABLE:: nsd(:,:),path(:,:),npath(:),circuit(:,:)
-INTEGER,ALLOCATABLE:: infty(:)
+! INTEGER,ALLOCATABLE:: infty(:)
 CHARACTER*100:: filename,string
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Reading maximal matchings

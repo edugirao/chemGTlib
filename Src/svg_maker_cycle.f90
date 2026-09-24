@@ -5,7 +5,7 @@ SUBROUTINE svg_maker_cycle(nat,acc,tol,a1,a2,r,vec,iconfig)
 
 IMPLICIT NONE
 INTEGER:: nat,i,j,i1,i2,j1,j2,iconfig
-INTEGER:: m(nat,nat),vec(nat+1)
+INTEGER:: vec(nat+1)
 REAL(KIND=8):: acc,tol,a1(3),a2(3),dist,v1(3),v2(3),v(3)
 REAL(KIND=8):: r(nat,3),l1,l2,alpha,pi,side,factor
 CHARACTER*100:: filename

@@ -4,7 +4,7 @@
 SUBROUTINE reading_xyz(nat,filename,r,a1,a2)
 IMPLICIT NONE
 INTEGER:: nat,i
-REAL(KIND=8):: r(nat,3),acc,tol,a1(3),a2(3)
+REAL(KIND=8):: r(nat,3),a1(3),a2(3)
 CHARACTER*100:: filename
 CHARACTER*1:: atom
 ! Reading xyz

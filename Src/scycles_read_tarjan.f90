@@ -25,7 +25,6 @@ DO i=nat,1,-1
 END DO
 CLOSE(UNIT=u)
 CALL cycles_organization(nat,ncycle,filename)
-print*,ncycle
 END SUBROUTINE scycles_read_tarjan
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -84,9 +83,9 @@ END SUBROUTINE read_tarjan_rec
 
 SUBROUTINE cycles_organization(nat,ncpath,filename)
 IMPLICIT NONE
-INTEGER:: i,j,ll,nat,ncpath,l(1)
+INTEGER:: i,j,ll,nat,ncpath
 INTEGER:: path(ncpath,nat),npath(ncpath)
-INTEGER:: vec(nat),infty(ncpath)
+INTEGER:: infty(ncpath)
 CHARACTER*100:: filename,string,string2
 ! Reading
 OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.cyc')

@@ -1,7 +1,22 @@
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-RECURSIVE SUBROUTINE clique_bron_kerbosch(n,m,R,P,X,clique_size,clique,nmaxcliques,outcliques)
+SUBROUTINE clique_bron_kerbosch(n,m,clique_size,clique,nmaxcliques,outcliques)
+IMPLICIT NONE
+INTEGER,INTENT(IN):: n
+INTEGER,INTENT(IN):: m(n,n)
+INTEGER:: clique_size,outcliques,nmaxcliques
+LOGICAL:: R(n),P(n),X(n),clique(n)
+R=.false. ; P=.true. ; X=.false. ! Initializing R-P-X sets
+clique_size=0 ! Initializing maximum number of cliques/independent-sets
+nmaxcliques=0 ! Initializing number of maximum cliques/independent-sets
+CALL clique_bron_kerbosch_rec(n,m,R,P,X,clique_size,clique,nmaxcliques,outcliques)
+END SUBROUTINE clique_bron_kerbosch
+  
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+RECURSIVE SUBROUTINE clique_bron_kerbosch_rec(n,m,R,P,X,clique_size,clique,nmaxcliques,outcliques)
 IMPLICIT NONE
 INTEGER:: i,j,n,clique_size,np,nr,nx,outcliques,nmaxcliques
 INTEGER:: m(n,n)
@@ -35,7 +50,7 @@ DO i=1,n ! i represents the vertex v being added to R
       IF(X3(j).AND.(m(j,i).eq.0)) X3(j)=.false.
     END DO
     ! Recursive call
-    CALL clique_bron_kerbosch(n,m,R,P3,X3,clique_size,clique,nmaxcliques,outcliques)
+    CALL clique_bron_kerbosch_rec(n,m,R,P3,X3,clique_size,clique,nmaxcliques,outcliques)
     ! Backtrack R
     R(i)=.false.
     ! P2 \ {v}
@@ -44,8 +59,7 @@ DO i=1,n ! i represents the vertex v being added to R
     X2(i)=.true.
   END IF
 END DO
-
-END SUBROUTINE clique_bron_kerbosch
+END SUBROUTINE clique_bron_kerbosch_rec
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

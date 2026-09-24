@@ -14,7 +14,7 @@ ALLOCATE(WORK(1))
 eigvec=m ! Double precision copy of the adjacency matrix
 CALL DSYEV('V','U',nat,eigvec,nat,eigval,WORK,-1,INFO)
 IF(INFO.ne.0) STOP 'aaa'
-LWORK=WORK(1)
+LWORK=NINT(WORK(1))
 DEALLOCATE(WORK)
 ALLOCATE(WORK(LWORK))
 CALL DSYEV('V','U',nat,eigvec,nat,eigval,WORK,LWORK,INFO )

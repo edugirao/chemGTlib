@@ -1,14 +1,14 @@
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-SUBROUTINE cycle_finder0(nat,m,nn,neigh,cell,nnmax,filename,iR,npol,pol)
+SUBROUTINE cycle_finder0(nat,nn,neigh,cell,nnmax,filename,iR,npol,pol)
 IMPLICIT NONE
-INTEGER:: i,j,l(1),n,path(nat),ncpath,vec(nat),infty,iR,npol
-INTEGER:: nat,m(nat,nat),nn(nat),nnmax,neigh(nat,nnmax),pol(npol)
+INTEGER:: i,j,n,path(nat),ncpath,infty,iR,npol
+INTEGER:: nat,nn(nat),nnmax,neigh(nat,nnmax),pol(npol)
 INTEGER:: inext,ipos,trial,cell(nat,nnmax,2),Rvec(nat,2),Rall(2)
-INTEGER,ALLOCATABLE:: mpath(:,:),npath(:),bit(:)
+INTEGER,ALLOCATABLE:: bit(:)
 CHARACTER*100:: filename
-LOGICAL:: ok,iout,add
+LOGICAL:: ok,add
 
 OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.cyc')
 ncpath=0 ! Initializing counter of closed paths
