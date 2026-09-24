@@ -14,7 +14,7 @@
  \item \textbf{Coordinates, Adjacency matrix, and Neighbors:}  \verb|adjacency\_eig|, \verb|adjacency\_matrix|, \verb|neighbors\_adj|, \verb|neighbors\_r\_neigh|, \verb|neighbors\_r\_nn|, \verb|cellneigh|;
  \item \textbf{Perfect Matching:} \verb|balavenu1995|, \verb|tally\_counter| and \verb|tally\_counter\_old|;
  \item \textbf{Cycle Search:} \verb|cycle\_finder|, \verb|cycle\_finder2|, \verb|cycle\_finder3|, \verb|cycle\_finder1|, \verb|cycle\_finder4|, and \verb|scycles\_read\_tarjan|;
- \item \textbf{Interplay Cycles-PMs:} \verb|altcyc\_in\_pm|, \verb|chemical\_graph\_info|, \verb|cyclebasis\_in\_pm|, \verb|make\_pm\_cycles\_matrix|
+ \item \textbf{Interplay Cycles-PMs:} \verb|altcyc\_in\_pm|, \verb|chemical\_graph\_info|, \verb|cyclebasis\_in\_pm|, \verb|make\_pm\_cycles\_matrix|, \verb|max\_sextets\_in\_pm|
  \item \textbf{Files dealing:} \verb|files\_dealing\_cycle|, \verb|files\_dealing\_match|
  \item \textbf{Graphics Creation:} \verb|pdf\_maker\_match|, \verb|svg2pdf\_cycle|, \verb|svg2pdf\_match|, \verb|svg\_maker\_cycle|, \verb|svg\_maker\_match|, \verb|svg\_pdf\_cycle|, \verb|svg\_pdf\_match|, \verb|viewbox\_check|
  \item \textbf{Reading:} \verb|reading\_lig|, \verb|reading\_nat|, \verb|reading\_xyz|
@@ -484,6 +484,23 @@ CALL make_pm_cycles_matrix(n_match,n_cycle,circuit,j,ne,cmat,n_cycle_pm,cmat_tmp
 
 \subsection*{Purpose}
 Creates the reduced cycles matrix \verb|cmat_tmp| needed by \verb|cyclebasis_in_pm|.
+
+\noindent\rule[0.5ex]{\linewidth}{1pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{max\_sextets\_in\_pm}
+\begin{verbatim}
+CALL max_sextets_in_pm(nat,filename)
+\end{verbatim}
+
+\begin{itemize}
+ \item \verb|nat| (IN) (INTEGER): number of atoms in the graph;
+\item \verb|filename| (IN) (CHARACTER*100): label for the \verb|filename.cyc|, \verb|filename.cpm| input files and for the \verb|filename.sxt| output file.
+\end{itemize}
+
+\subsection*{Purpose}
+Obtains the maximal number of sextets, decatets, tetradecatet, ..., for each PM in the graph.
 
 \noindent\rule[0.5ex]{\linewidth}{1pt}
 
