@@ -22,9 +22,9 @@ WRITE(7,'(I0,1X,A)') n_match,'Perfect Matchings'
 WRITE(string,'(I0)') nat
 string='(A9,I5,A4,'//TRIM(ADJUSTL(string))//'I2)'
 ALLOCATE(nsd(n_match,nat))
-OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns')
+OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM='UNFORMATTED')
 DO i=1,n_match
-  READ(1,*) nsd(i,:)
+  READ(1) nsd(i,:)
   WRITE(7,TRIM(ADJUSTL(string))) 'Matching ',i,' -> ',nsd(i,:)
 END DO
 CLOSE(UNIT=1)

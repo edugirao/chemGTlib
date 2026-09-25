@@ -72,6 +72,7 @@ DO imatch=1,n_match
         IF(clique(i)) vec(j,l)=npath(id(i))
       END DO
     END DO
+    CLOSE(UNIT=u)
     ! Putting into lexycographic order
     CALL matrix_lexy_rows(nmaxclique,ndset,vec)
     ! Setting the sextets types as the first lexy-clique

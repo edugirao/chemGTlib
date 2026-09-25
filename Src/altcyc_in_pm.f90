@@ -14,10 +14,10 @@ CHARACTER*100:: filename,string
 OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.npm')
 READ(1,*) n_match
 CLOSE(UNIT=1)
-OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns')
+OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM='UNFORMATTED')
 ALLOCATE(nsd(n_match,nat))
 DO i=1,n_match
-  READ(1,*) nsd(i,:)
+  READ(1) nsd(i,:)
 END DO
 CLOSE(UNIT=1)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

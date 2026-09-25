@@ -32,7 +32,7 @@ n_match=0 ! Starting number of perfect matchings
 tp=1      ! Initial position for the testing point (TP)
 used=.false.
 nsd=0
-OPEN(NEWUNIT=u,FILE=TRIM(ADJUSTL(filename))//'.mns')
+OPEN(NEWUNIT=u,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM='UNFORMATTED')
 CALL tally_counter_pm(nat,nn,neigh,inv_neigh,nnmax,tp,used,n_match,nsd,u)
 CLOSE(UNIT=u)
 OPEN(NEWUNIT=u,FILE=TRIM(ADJUSTL(filename))//'.npm')
@@ -66,7 +66,7 @@ DO i=1,nn(tp)
     ! Output and leave when finding a PM
     IF(tpnext.eq.nat)THEN
       n_match=n_match+1
-      WRITE(u,*) nsd
+      WRITE(u) nsd
       used(tp2)=.false. ! Pair backtracking
       used(tp)=.false.  ! Pair backtracking
       RETURN
