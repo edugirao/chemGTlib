@@ -1,12 +1,12 @@
 PROGRAM reso_group_theory_works
-! Return version after Edu-Vincent-Vasil meeting from Aug/10/26
+! 
 IMPLICIT NONE
 INTEGER:: i,nat,nnmax,opt(2,2),npol
 INTEGER,ALLOCATABLE:: m(:,:),nn(:),neigh(:,:),cell(:,:,:),pol(:)
 REAL(KIND=8):: acc,tol,a1(3),a2(3)
 REAL(KIND=8),ALLOCATABLE:: r(:,:)
 CHARACTER*100:: filename
-! Version from Aug/10/2026
+! Version from Dec/18/2026
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Identifying input file
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -14,8 +14,8 @@ OPEN(UNIT=1,FILE='in')   ! This is to get the systemlabel
 READ(1,*) filename       ! Program will search for systemlabel.xyz and.lat
 CLOSE(UNIT=1)
 OPEN(UNIT=1,FILE='todo') ! Reads opt
-READ(1,*) opt(1,:)       ! opt(i,1)=1 -> makes PM/cycle search
-READ(1,*) opt(2,:)       ! opt(i,2)=1 -> makes PM/cycle .svgs/.pfds
+READ(1,*) opt(1,:)       ! opt(1,i)=1 -> makes PM/cycle search
+READ(1,*) opt(2,:)       ! opt(2,i)=1 -> makes PM/cycle .svgs/.pfds
 READ(1,*) npol
 ALLOCATE(pol(npol))
 DO i=1,npol
