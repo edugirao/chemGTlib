@@ -11,10 +11,10 @@ CHARACTER*100:: filename
 OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.npm')
 READ(2,*) n_match
 CLOSE(UNIT=2)
-OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.mns')
+OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM='UNFORMATTED')
 DO i=1,n_match
   mtry=m
-  READ(2,*) nsd
+  READ(2) nsd
   DO j=1,nat ! Adding the DBs to the adjacency matrix
     l=neigh(j,nsd(j))
     mtry(j,l)=2  ! Adding DB for atom j

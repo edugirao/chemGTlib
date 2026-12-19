@@ -40,6 +40,10 @@ ALLOCATE(circuit(n_match,n_cycle)) ! circuit(i,j)=1 if j-th cycle within i-th PM
 OPEN(UNIT=3,FILE=TRIM(ADJUSTL(filename))//'.cpm')
 ! Writing number of PMs and number of cycles
 WRITE(3,*) n_match,n_cycle
+IF(n_cycle.eq.0)THEN
+  CLOSE(UNIT=3)
+  RETURN
+END IF
 WRITE(string,'(I0)') n_cycle
 string='(I3,1X,'//TRIM(ADJUSTL(string))//'I2)'
 DO i=1,n_match

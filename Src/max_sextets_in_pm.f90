@@ -33,6 +33,13 @@ CALL cycles_adjacency(nat,n_cycle,npath,path,mc)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Size of the "Maximum Indepedent Set" (MIS) for each PM
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+IF(n_cycle.eq.0)THEN
+  OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.sxt')
+  WRITE(1,'(A12,I0,1X,A20,I0)') '# of PMs -> ',n_match,'Max # of sextets -> ',0
+  WRITE(1,'(A,I0,A,I0)') 'PMs with ',n_match,' sextets -> ',0
+  CLOSE(UNIT=1)
+  RETURN
+END IF
 ALLOCATE(nsextets(n_match),sextets(n_match,n_cycle))
 DO imatch=1,n_match
   ! Identifying # of circuits in the PM
@@ -128,7 +135,10 @@ DO i=0,MAXVAL(nsextets)
       WRITE(*,'(A,I0,A,I0,1X,A2,*(1X,I0))') 'PMs with ',i,' sextets -> ',l,'->',stypes(k,1:i)
       WRITE(1,'(A,I0,A,I0,1X,A2,*(1X,I0))') 'PMs with ',i,' sextets -> ',l,'->',stypes(k,1:i)
     END DO  
-      
+    IF(nstypes.eq.0)THEN
+      WRITE(*,'(A,I0,A,I0)') 'PMs with ',i,' sextets -> ',0
+      WRITE(1,'(A,I0,A,I0)') 'PMs with ',i,' sextets -> ',0
+    END IF
   END IF
 END DO
 CLOSE(UNIT=1)

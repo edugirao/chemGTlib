@@ -35,6 +35,10 @@ WRITE(7,'(A)') '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!'
 OPEN(UNIT=2,FILE=TRIM(ADJUSTL(filename))//'.cyc')
 READ(2,*) ncpath
 WRITE(7,'(I0,1X,A)') ncpath,'Cycles'
+IF(ncpath.eq.0)THEN
+  CLOSE(UNIT=7)
+  RETURN
+END IF
 ALLOCATE(path(ncpath,nat),npath(ncpath),infty(ncpath))
 l=1
 DO

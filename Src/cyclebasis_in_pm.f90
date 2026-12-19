@@ -21,6 +21,7 @@ DO i=1,n_cycle
   READ(2,*) j,path(i,1:npath(i))!,infty(i)
 END DO
 CLOSE(UNIT=2)
+IF(n_cycle.eq.0) RETURN
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Getting circuits for each PM configuration
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
