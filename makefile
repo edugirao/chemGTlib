@@ -38,6 +38,7 @@ objects=$(OBJDIR)/adjacency_eig.o \
         $(OBJDIR)/reading_lig.o \
         $(OBJDIR)/reading_n.o \
         $(OBJDIR)/reading_xyz.o \
+        $(OBJDIR)/reso_gt_works.o \
         $(OBJDIR)/scycles_read_tarjan.o \
         $(OBJDIR)/svg2pdf_match.o \
         $(OBJDIR)/svg2pdf_cycle.o \
