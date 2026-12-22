@@ -2,10 +2,12 @@ objects=$(OBJDIR)/adjacency_eig.o \
         $(OBJDIR)/adjacency_matrix.o \
         $(OBJDIR)/altcyc_in_pm.o \
         $(OBJDIR)/balavenu1995.o \
+        $(OBJDIR)/bipartition_check.o \
         $(OBJDIR)/cellneigh.o \
         $(OBJDIR)/chemical_graph_info.o \
         $(OBJDIR)/clique_bron_kerbosch.o \
         $(OBJDIR)/clique_bron_kerbosch2.o \
+        $(OBJDIR)/connected_components.o \
         $(OBJDIR)/cyclebasis_in_pm.o \
         $(OBJDIR)/cycle_finder.o \
         $(OBJDIR)/cycle_finder0.o \
@@ -26,8 +28,10 @@ objects=$(OBJDIR)/adjacency_eig.o \
         $(OBJDIR)/make_pm_cycles_matrix.o \
         $(OBJDIR)/max_sextets_in_pm.o \
         $(OBJDIR)/neighbors_adj.o \
+        $(OBJDIR)/neighbors_adj2.o \
         $(OBJDIR)/neighbors_r_nn.o \
         $(OBJDIR)/neighbors_r_neigh.o \
+        $(OBJDIR)/neighbors_r_neigh2.o \
         $(OBJDIR)/pdf_maker_match.o \
         $(OBJDIR)/reading_cycles.o \
         $(OBJDIR)/reading_cycles_per_pm.o \
@@ -48,11 +52,12 @@ OBJDIR=Obj
 ML=ar
 MLFLAG=r 
 FC=gfortran
-FFLAGS  = -fcheck=all -Wall -g -pg -Wmaybe-uninitialized
+FFLAGS2  = -fbounds-check -fcheck=all -Wall -g -pg -Wmaybe-uninitialized
+FFLAGS  = 
 giraolib: $(objects)
 	$(ML) ${MLFLAG} gt_lib.a $(objects)
 $(OBJDIR)/%.o: $(SRCDIR)/%.f90
-	$(FC) $(FFLAGS) -fbounds-check -O2 -J $(OBJDIR) -c -o $@ $< 
+	$(FC) $(FFLAGS)  -O2 -J $(OBJDIR) -c -o $@ $< 
 clean:
 	rm gt_lib.a $(objects)
 
