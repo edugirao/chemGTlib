@@ -1,12 +1,14 @@
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-SUBROUTINE tally_counter(nat,m,filename)
+SUBROUTINE tally_counter(nat,m,filename,bf)
 IMPLICIT NONE
 INTEGER:: nat,n_match,tp,nnmax,u,i,j,l,x
 INTEGER:: nsd(nat),m(nat,nat),nn(nat)
 INTEGER,ALLOCATABLE:: neigh(:,:),inv_neigh(:,:)
 CHARACTER*100:: filename!,string
+CHARACTER*11:: fopt
+CHARACTER*1:: bf
 LOGICAL:: used(nat)
 DO i=1,nat
   nn(i)=SUM(m(:,i))
@@ -32,8 +34,15 @@ n_match=0 ! Starting number of perfect matchings
 tp=1      ! Initial position for the testing point (TP)
 used=.false.
 nsd=0
-OPEN(NEWUNIT=u,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM='UNFORMATTED')
-CALL tally_counter_pm(nat,nn,neigh,inv_neigh,nnmax,tp,used,n_match,nsd,u)
+IF(bf.eq.'b')THEN
+  fopt='UNFORMATTED'
+ELSE IF(bf.eq.'f')THEN
+  fopt='FORMATTED'
+ELSE
+  STOP 'Invalid bf option in tally_counter!'
+END IF
+OPEN(NEWUNIT=u,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM=TRIM(ADJUSTL(fopt)))
+CALL tally_counter_pm(nat,nn,neigh,inv_neigh,nnmax,tp,used,n_match,nsd,u,bf)
 CLOSE(UNIT=u)
 OPEN(NEWUNIT=u,FILE=TRIM(ADJUSTL(filename))//'.npm')
 WRITE(u,*) n_match
@@ -43,11 +52,12 @@ END SUBROUTINE tally_counter
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-RECURSIVE SUBROUTINE tally_counter_pm(nat,nn,neigh,inv_neigh,nnmax,tp,used,n_match,nsd,u)
+RECURSIVE SUBROUTINE tally_counter_pm(nat,nn,neigh,inv_neigh,nnmax,tp,used,n_match,nsd,u,bf)
 IMPLICIT NONE
 INTEGER:: nat,n_match,tp,nnmax,tp2,i,u,tpnext
 INTEGER:: nsd(nat),nn(nat),neigh(nat,nnmax),inv_neigh(nat,nnmax)
 LOGICAL:: used(nat)
+CHARACTER*1:: bf
 used(tp)=.true.
 DO i=1,nn(tp)
   ! Checking conflict
@@ -66,14 +76,18 @@ DO i=1,nn(tp)
     ! Output and leave when finding a PM
     IF(tpnext.eq.nat)THEN
       n_match=n_match+1
-      WRITE(u) nsd
+      IF(bf.eq.'b')THEN
+        WRITE(u) nsd
+      ELSE
+        WRITE(u,*) nsd
+      END IF
       used(tp2)=.false. ! Pair backtracking
       used(tp)=.false.  ! Pair backtracking
       RETURN
     END IF
   END DO
   ! Branching
-  CALL tally_counter_pm(nat,nn,neigh,inv_neigh,nnmax,tpnext,used,n_match,nsd,u)
+  CALL tally_counter_pm(nat,nn,neigh,inv_neigh,nnmax,tpnext,used,n_match,nsd,u,bf)
   used(tp2)=.false. ! Partial backtracking  
 END DO
 used(tp)=.false. ! Finishing backtracking

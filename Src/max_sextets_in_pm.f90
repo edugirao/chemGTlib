@@ -3,7 +3,7 @@
 
 SUBROUTINE max_sextets_in_pm(nat,filename)
 IMPLICIT NONE
-INTEGER:: i,j,l,nat,imatch,ncirc_pm,u,k,nstypes
+INTEGER:: i,j,l,nat,imatch,ncirc_pm,u,k,nstypes,maxsextets
 INTEGER:: n_match,n_cycle,ndset,nmaxclique
 INTEGER,ALLOCATABLE:: path(:,:),npath(:),circuit(:,:),ncircuit(:)
 INTEGER,ALLOCATABLE:: mc(:,:),nsextets(:)!,infty(:)
@@ -41,6 +41,7 @@ IF(n_cycle.eq.0)THEN
   RETURN
 END IF
 ALLOCATE(nsextets(n_match),sextets(n_match,n_cycle))
+nsextets=0
 DO imatch=1,n_match
   ! Identifying # of circuits in the PM
   ncirc_pm=ncircuit(imatch)
@@ -92,11 +93,14 @@ DO imatch=1,n_match
 END DO
 DEALLOCATE(circuit,ncircuit)
 ! Writing sextets output
+maxsextets=MAXVAL(nsextets)
+IF(n_match.eq.0) maxsextets=0
 OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.sxt')
-WRITE(1,'(A12,I0,1X,A20,I0)') '# of PMs -> ',n_match,'Max # of sextets -> ',MAXVAL(nsextets)
-WRITE(*,'(A12,I0,1X,A20,I0)') '# of PMs -> ',n_match,'Max # of sextets -> ',MAXVAL(nsextets)
+WRITE(1,'(A12,I0,1X,A20,I0)') '# of PMs -> ',n_match,'Max # of sextets -> ',maxsextets
+WRITE(*,'(A12,I0,1X,A20,I0)') '# of PMs -> ',n_match,'Max # of sextets -> ',maxsextets
+IF((maxsextets.eq.0).AND.(n_match.eq.0)) RETURN
 ALLOCATE(stypes(n_match,n_cycle))
-DO i=0,MAXVAL(nsextets)
+DO i=0,maxsextets
   IF(i.eq.0)THEN  
     l=0
     DO j=1,n_match

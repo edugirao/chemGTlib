@@ -1,23 +1,36 @@
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-SUBROUTINE altcyc_in_pm(nat,m,neigh,nnmax,filename)
+SUBROUTINE altcyc_in_pm(nat,m,neigh,nnmax,filename,bf)
 IMPLICIT NONE
 INTEGER:: i,j,l,i1,i2,i3,a,b,nat,m(nat,nat),mtry(nat,nat)
 INTEGER:: n_match,n_cycle,nnmax,neigh(nat,nnmax)
 INTEGER,ALLOCATABLE:: nsd(:,:),path(:,:),npath(:),circuit(:,:)
 ! INTEGER,ALLOCATABLE:: infty(:)
 CHARACTER*100:: filename,string
+CHARACTER*11:: fopt
+CHARACTER*1:: bf
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Reading maximal matchings
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.npm')
 READ(1,*) n_match
 CLOSE(UNIT=1)
-OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM='UNFORMATTED')
+IF(bf.eq.'b')THEN
+  fopt='UNFORMATTED'
+ELSE IF(bf.eq.'f')THEN
+  fopt='FORMATTED'
+ELSE
+  STOP 'Invalid bf option in tally_counter!'
+END IF
+OPEN(UNIT=1,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM=TRIM(ADJUSTL(fopt)))
 ALLOCATE(nsd(n_match,nat))
 DO i=1,n_match
-  READ(1) nsd(i,:)
+  IF(bf.eq.'b')THEN
+    READ(1) nsd(i,:)
+  ELSE
+    READ(1,*) nsd(i,:)
+  END IF
 END DO
 CLOSE(UNIT=1)
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -47,6 +60,11 @@ END IF
 WRITE(string,'(I0)') n_cycle
 string='(I3,1X,'//TRIM(ADJUSTL(string))//'I2)'
 DO i=1,n_match
+  ! Cycle-less case
+  IF(n_cycle.eq.0)THEN
+    WRITE(3,'(I3)') 0
+    CYCLE
+  END IF
   mtry=m  
   DO j=1,nat ! Adding the DBs to the adjacency matrix
     l=neigh(j,nsd(i,j))
