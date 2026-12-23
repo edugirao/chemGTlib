@@ -33,6 +33,8 @@ objects=$(OBJDIR)/adjacency_eig.o \
         $(OBJDIR)/neighbors_r_neigh.o \
         $(OBJDIR)/neighbors_r_neigh2.o \
         $(OBJDIR)/pdf_maker_match.o \
+        $(OBJDIR)/pme2mns.o \
+        $(OBJDIR)/pme2mns_files.o \
         $(OBJDIR)/reading_cycles.o \
         $(OBJDIR)/reading_cycles_per_pm.o \
         $(OBJDIR)/reading_lig.o \
