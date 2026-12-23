@@ -49,7 +49,7 @@ CLOSE(UNIT=u)                                                                !!!
 OPEN(NEWUNIT=u,FILE=TRIM(ADJUSTL(filename))//'.pme')                         !!!
 OPEN(NEWUNIT=v,FILE=TRIM(ADJUSTL(filename))//'.mns')                         !!!
 DO i=1,n_match                                                               !!!
-  READ(u,*) match(1:nat/2) ! Read the PM edge list from pme file.            !!!
+  READ(u,*) match ! Read the PM edge list from pme file.                     !!!
   nsd=0 ! Initializing numerical string digits                               !!!
   ! Creating nsd                                                             !!!
   DO j=1,nat/2                                                               !!!
