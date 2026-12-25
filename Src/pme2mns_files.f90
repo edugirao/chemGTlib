@@ -7,6 +7,7 @@ INTEGER:: i,j,l,ne,nat,u,v,n_match,v1,v2                                     !!!
 INTEGER:: m(nat,nat)                                                         !!!
 INTEGER,ALLOCATABLE:: e1st(:),e2nd(:),match(:),nsd(:),nn(:),neigh(:,:)       !!!
 CHARACTER*100:: filename                                                     !!!
+CHARACTER*20:: form                                                          !!!
 CHARACTER*1:: bf                                                             !!!
 ! Neighbors info                                                             !!!
 ALLOCATE(nn(nat))                                                            !!!
@@ -47,7 +48,9 @@ READ(u,*) n_match                                                            !!!
 CLOSE(UNIT=u)                                                                !!!
 ! Reading-converting-writing                                                 !!!
 OPEN(NEWUNIT=u,FILE=TRIM(ADJUSTL(filename))//'.pme')                         !!!
-OPEN(NEWUNIT=v,FILE=TRIM(ADJUSTL(filename))//'.mns')                         !!!
+form='FORMATTED'                                                             !!!
+IF(bf.eq.'b') form='UNFORMATTED'                                             !!!
+OPEN(NEWUNIT=v,FILE=TRIM(ADJUSTL(filename))//'.mns',FORM=TRIM(ADJUSTL(form)))!!!
 DO i=1,n_match                                                               !!!
   READ(u,*) match ! Read the PM edge list from pme file.                     !!!
   nsd=0 ! Initializing numerical string digits                               !!!

@@ -3,11 +3,10 @@
 ! Need to fix infty role
 SUBROUTINE chemical_graph_info(nat,filename,bf)
 IMPLICIT NONE
-INTEGER:: i,j,l,n,nat
-INTEGER:: n_match,ncpath,ne
-INTEGER,ALLOCATABLE:: nsd(:,:),path(:,:),npath(:),circuit(:,:),basis(:,:)
-INTEGER,ALLOCATABLE:: cvecs(:,:),pm_cvecs(:,:),id(:,:)
-INTEGER,ALLOCATABLE:: den(:),num(:),ndim(:),infty(:)
+INTEGER:: i,j,l,nat,n_match,ncpath!,n,ne
+INTEGER,ALLOCATABLE:: nsd(:,:),path(:,:),npath(:),circuit(:,:),infty(:)
+!INTEGER,ALLOCATABLE:: cvecs(:,:),pm_cvecs(:,:),id(:,:),basis(:,:)
+!INTEGER,ALLOCATABLE:: den(:),num(:),ndim(:)
 CHARACTER*100:: filename,string,string2
 CHARACTER*11:: fopt
 CHARACTER*1:: bf
