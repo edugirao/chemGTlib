@@ -27,6 +27,7 @@ objects=$(OBJDIR)/adjacency_eig.o \
         $(OBJDIR)/make_cycles_matrix.o \
         $(OBJDIR)/make_pm_cycles_matrix.o \
         $(OBJDIR)/max_sextets_in_pm.o \
+        $(OBJDIR)/mns2pme_files.o \
         $(OBJDIR)/neighbors_adj.o \
         $(OBJDIR)/neighbors_adj2.o \
         $(OBJDIR)/neighbors_r_nn.o \
@@ -55,8 +56,8 @@ OBJDIR=Obj
 ML=ar
 MLFLAG=r 
 FC=gfortran
-FFLAGS2  = -fbounds-check -fcheck=all -Wall -g -pg -Wmaybe-uninitialized
-FFLAGS  = 
+FFLAGS  = -fbounds-check -fcheck=all -Wall -g -pg -Wmaybe-uninitialized
+FFLAGS2  = 
 giraolib: $(objects)
 	$(ML) ${MLFLAG} gt_lib.a $(objects)
 $(OBJDIR)/%.o: $(SRCDIR)/%.f90
